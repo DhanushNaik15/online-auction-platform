@@ -1,0 +1,338 @@
+/* frontend/src/pages/ProfilePage.css */
+
+.profile-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: var(--color-background-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-medium);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-light);
+}
+
+.profile-heading {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--color-primary-dark);
+}
+
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-secondary-dark);
+  cursor: pointer;
+  transition: var(--transition-ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-button:hover {
+  color: var(--color-primary-dark);
+}
+
+.tab-button.active {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.tab-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary-dark);
+  transition: width 0.3s ease;
+  -webkit-transition: width 0.3s ease;
+}
+
+.tab-button.active::after {
+  width: 100%;
+}
+
+.tab-content {
+  padding: 20px 0;
+}
+
+.profile-section {
+  margin-bottom: 50px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.no-items-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-secondary-dark);
+  padding: 20px;
+  background-color: var(--color-background-off-white);
+  border-radius: 6px;
+  border: 1px solid var(--color-border-light);
+}
+
+.no-items-message a {
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--color-primary-dark);
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Adjusted for profile cards */
+  gap: 25px;
+  justify-content: center;
+}
+
+.profile-item-card {
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  background-color: var(--color-background-light);
+  color: var(--color-primary-dark);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-ease);
+}
+
+.profile-item-card:hover {
+  box-shadow: var(--shadow-medium);
+  border-color: var(--color-primary-dark);
+  transform: translateY(-5px);
+}
+
+.profile-item-card.won-card {
+  border-color: var(--color-gold-accent); /* Highlight won items */
+  box-shadow: 0 0 10px rgba(184, 134, 11, 0.3);
+}
+
+.profile-item-card.outbid-card {
+  border-color: #D32F2F; /* Red for outbid */
+  box-shadow: 0 0 10px rgba(211, 47, 47, 0.3);
+}
+
+.profile-item-card .card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  flex-grow: 1; /* Allow info section to push actions to bottom */
+}
+
+.profile-item-card .card-image {
+  width: 100%;
+  height: 180px; /* Consistent image height */
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.profile-item-card .card-info {
+  padding: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribute content */
+}
+
+.profile-item-card .card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--color-primary-dark);
+}
+
+.profile-item-card .card-info p {
+  font-size: 0.95rem; /* Slightly larger text */
+  color: var(--color-secondary-dark);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-item-card .card-info p span {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.active-status {
+  color: var(--color-accent); /* Green for active */
+}
+
+.ended-status {
+  color: var(--color-secondary-dark); /* Grey for ended */
+}
+
+.winning-status {
+  color: var(--color-accent); /* Green for winning */
+  font-weight: 700;
+}
+
+.outbid-status {
+  color: #D32F2F; /* Red for outbid */
+  font-weight: 700;
+}
+
+.won-status {
+  color: var(--color-gold-accent); /* Gold for won! */
+  font-weight: 700;
+}
+
+.lost-status {
+  color: var(--color-secondary-dark); /* Grey for lost */
+  font-weight: 500;
+}
+
+.no-winner-status {
+    color: var(--color-secondary-dark); /* Grey for no winner */
+    font-weight: 500;
+}
+
+.winner-name {
+    color: var(--color-gold-accent); /* Gold for winner name */
+    font-weight: 700;
+}
+
+/* --- NEW: Paid Status Styles --- */
+.paid-status {
+  color: var(--color-accent); /* Green for paid */
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.unpaid-status {
+  color: #D32F2F; /* Red for unpaid */
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+/* --- END NEW --- */
+
+
+/* Card Actions Section */
+.card-actions {
+  display: flex;
+  flex-direction: column; /* Buttons stack */
+  gap: 8px; /* Space between buttons */
+  padding: 15px;
+  background-color: var(--color-background-off-white); /* Light background for actions */
+  border-top: 1px solid var(--color-border-light);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.button-action {
+  /* Inherits base button style from index.css */
+  width: 100%; /* Full width */
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: none; /* Not all caps for these buttons */
+  border: 1px solid transparent; /* Default transparent border */
+}
+
+.button-view-bids {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    text-align: center;
+    text-decoration: none;
+    display: block; /* Make Link behave like a block button */
+    border-color: var(--color-primary-dark);
+}
+.button-view-bids:hover {
+    background-color: var(--color-secondary-dark);
+    border-color: var(--color-secondary-dark);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.primary-button {
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-light);
+  border-color: var(--color-primary-dark);
+}
+.primary-button:hover {
+  background-color: var(--color-secondary-dark);
+  border-color: var(--color-secondary-dark);
+}
+
+.success-button {
+  background-color: var(--color-accent); /* Green for success */
+  color: var(--color-text-light);
+  border-color: var(--color-accent);
+}
+.success-button:hover {
+  background-color: #008f58; /* Darker green */
+}
+
+/* --- MODIFIED: Default button for "Payment Confirmed" / "No Sale" --- */
+.default-button {
+  background-color: var(--color-background-off-white); /* Light background for confirmed/ended */
+  color: var(--color-secondary-dark); /* Dark grey text */
+  border-color: var(--color-border-dark); /* More visible border */
+  cursor: default; /* Not clickable if already confirmed */
+  opacity: 0.8; /* Slightly faded */
+  box-shadow: none; /* No lift/shadow on hover */
+  transform: none; /* No transform */
+}
+.default-button:hover { /* Override hover to keep static */
+  background-color: var(--color-background-off-white);
+  color: var(--color-secondary-dark);
+  border-color: var(--color-border-dark);
+  box-shadow: none;
+  transform: none;
+}
+/* --- END MODIFIED --- */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 20px;
+  }
+  .profile-heading {
+    font-size: 2.2rem;
+  }
+  .profile-tabs {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+  .tab-button {
+    font-size: 1rem;
+    padding: 10px 15px;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  .item-grid {
+    grid-template-columns: 1fr; /* Stack items on small screens */
+  }
+  .profile-item-card .card-image {
+    height: 150px;
+  }
+}

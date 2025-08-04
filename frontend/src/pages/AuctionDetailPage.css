@@ -1,0 +1,346 @@
+/* frontend/src/pages/AuctionDetailPage.css */
+
+.auction-detail-container {
+  max-width: 1000px; /* Wider for more spacious layout */
+  margin: 40px auto;
+  padding: 40px; /* More generous padding */
+  background-color: var(--color-background-light); /* White background */
+  border-radius: 8px; /* Consistent rounding */
+  box-shadow: var(--shadow-medium); /* Subtle shadow */
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-light);
+  transition: var(--transition-ease);
+  /* No aggressive 3D transforms */
+  transform: none;
+}
+
+.auction-detail-container:hover {
+  box-shadow: var(--shadow-strong); /* Slightly stronger shadow on hover */
+  transform: translateY(-3px); /* Subtle lift */
+}
+
+.detail-header {
+  text-align: center;
+  margin-bottom: 40px; /* More space below header */
+  border-bottom: 1px solid var(--color-border-light); /* Light, thin border */
+  padding-bottom: 25px;
+  transform: none; /* Reset 3D if any */
+}
+
+.detail-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem; /* Larger, more prominent title */
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.detail-category {
+  font-size: 1rem;
+  color: var(--color-secondary-dark);
+}
+
+.detail-category span {
+  font-weight: 600;
+  color: var(--color-primary-dark); /* Highlight category with dark text */
+}
+
+.detail-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px; /* More space between sections */
+  transform: none; /* Reset 3D if any */
+}
+
+.detail-image-gallery {
+  flex: 1 1 500px; /* Allows image section to be wider */
+  min-width: 300px;
+  background-color: var(--color-background-off-white); /* Off-white background for gallery */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.03); /* Very subtle inner shadow */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Padding inside gallery */
+  transform: none; /* Reset 3D if any */
+  transition: var(--transition-ease);
+}
+
+.detail-image-gallery:hover {
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.08); /* Stronger inner shadow on hover */
+  transform: translateY(-5px); /* Subtle lift */
+}
+
+.detail-image {
+  max-width: 100%;
+  max-height: 450px; /* Larger image display */
+  object-fit: contain;
+  margin-bottom: 15px; /* More space below image */
+  border-radius: 4px;
+  transition: var(--transition-ease);
+}
+.detail-image:hover {
+  transform: scale(1.02); /* Subtle zoom on hover */
+}
+
+.detail-image-placeholder {
+  width: 100%;
+  height: 350px; /* Larger placeholder */
+  background-color: var(--color-border-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text-light-subtle);
+  font-size: 1.5rem;
+  border-radius: 8px;
+}
+
+.detail-info {
+  flex: 1 1 350px; /* Adjusted flex basis */
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Consistent spacing */
+  transform: none; /* Reset 3D if any */
+}
+
+.detail-description {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-secondary-dark); /* Slightly lighter for body text */
+}
+
+.detail-seller {
+  font-size: 0.95rem;
+  color: var(--color-text-light-subtle);
+  text-align: right;
+  border-top: 1px solid var(--color-border-light);
+  padding-top: 15px;
+  transform: none;
+}
+
+.detail-seller span {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.detail-bidding-info p {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--color-border-light); /* Light dashed border */
+  transform: none;
+}
+
+.detail-bidding-info p:last-child {
+  border-bottom: none;
+}
+
+.bold-value {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  font-size: 1.3rem; /* More prominent */
+}
+
+.detail-countdown {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-align: center;
+  margin-top: 15px;
+  transform: none;
+}
+.detail-countdown span {
+  color: var(--color-primary-dark);
+  font-size: 1.4rem;
+  font-family: 'Playfair Display', serif; /* Highlight with heading font */
+}
+
+.detail-countdown.ended {
+  color: #D32F2F; /* Standard red for ended auction */
+}
+
+.detail-winner {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.detail-winner span {
+  color: var(--color-gold-accent); /* Gold accent for winner! */
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+/* Bid Form */
+.bid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 30px;
+  background-color: var(--color-background-off-white); /* Off-white background for form */
+  border-radius: 8px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border-light);
+  transform: none;
+  transition: var(--transition-ease);
+}
+.bid-form:hover {
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.08);
+}
+
+
+.bid-input {
+  /* Inherits from form-input in index.css */
+  font-size: 1.1rem;
+  padding: 15px;
+}
+
+.bid-button {
+  /* Inherits from global button style */
+  font-size: 1.1rem;
+  padding: 15px;
+  background-color: var(--color-primary-dark);
+  font-weight: 600;
+}
+.bid-button:hover {
+  background-color: var(--color-secondary-dark);
+}
+
+.bid-error-message {
+  color: #D32F2F;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.bid-login-message,
+.bid-seller-message {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 1rem;
+  color: var(--color-secondary-dark);
+  padding: 20px;
+  background-color: var(--color-background-off-white);
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-subtle);
+  transform: none;
+}
+
+.bid-login-message a {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.auction-status-ended {
+  text-align: center;
+  margin-top: 25px;
+  padding: 25px;
+  background-color: #FFEBEE;
+  border: 1px solid #D32F2F;
+  border-radius: 8px;
+  color: #D32F2F;
+  font-size: 1.6rem;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(211, 47, 47, 0.2);
+  transform: none;
+}
+
+/* Bid History */
+.bid-history {
+  margin-top: 30px;
+  background-color: var(--color-background-off-white);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border-light);
+  transform: none;
+}
+
+.bid-history h3 {
+  color: var(--color-primary-dark);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.bid-list {
+  list-style: none;
+  padding: 0;
+}
+
+.bid-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--color-border-light);
+  font-size: 1rem;
+  color: var(--color-secondary-dark);
+}
+
+.bid-item:last-child {
+  border-bottom: none;
+}
+
+.bid-amount {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  font-size: 1.1rem;
+}
+
+.bidder-name {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.bid-timestamp {
+  font-size: 0.85rem;
+  color: var(--color-text-light-subtle);
+}
+
+/* --- NEW: Highest Bidder Message Style --- */
+.highest-bidder-message {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: var(--color-background-off-white);
+  border: 1px solid var(--color-gold-accent); /* Highlight with gold accent */
+  border-radius: 8px;
+  color: var(--color-primary-dark);
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(184, 134, 11, 0.2);
+  transform: none;
+}
+/* --- END NEW --- */
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .detail-content {
+    flex-direction: column;
+  }
+  .detail-image-gallery, .detail-info {
+    min-width: unset;
+    flex: 1 1 auto;
+  }
+  .detail-title {
+    font-size: 2.2rem;
+  }
+  .auction-detail-container {
+    padding: 25px;
+    margin: 20px auto;
+  }
+}

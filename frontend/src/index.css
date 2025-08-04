@@ -1,0 +1,201 @@
+/* frontend/src/index.css */
+
+/*
+   Cyberpunk / Sci-Fi Global Styling
+
+   Key characteristics:
+   - Dark, deep backgrounds
+   - Vibrant neon accent colors
+   - Futuristic or tech-inspired typography
+   - Glowing elements, subtle glitch effects (conceptual, can be added)
+   - Sharp lines, geometric patterns (conceptual)
+*/
+
+/* Import Google Fonts for a cyberpunk feel */
+/* 'Oxanium' for bold, techy headings/accents */
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300..800&display=swap');
+/* 'Share Tech Mono' for monospace, code-like text */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+
+:root {
+  /* Cyberpunk Color Palette */
+  --cyber-dark-bg: #110011; /* Very dark purple-ish/black background */
+  --cyber-light-bg: #1A001A; /* Slightly lighter for panels/cards */
+  --cyber-border: #330033; /* Darker purple for subtle borders */
+  --cyber-neon-blue: #00FFFF; /* Cyan/electric blue */
+  --cyber-neon-pink: #FF00FF; /* Fuchsia/magenta */
+  --cyber-neon-green: #00FF7F; /* Bright green */
+  --cyber-neon-orange: #FF8C00; /* Dark orange/amber */
+  --cyber-text-light: #E0E0E0; /* Off-white for general text */
+  --cyber-text-dark: #AAAAAA; /* Darker grey for subtle text */
+
+  /* Global shadow/glow effects */
+  --glow-xs: 0 0 2px var(--cyber-neon-blue);
+  --glow-sm: 0 0 5px var(--cyber-neon-blue);
+  --glow-md: 0 0 10px var(--cyber-neon-blue), 0 0 20px var(--cyber-neon-pink);
+  --glow-lg: 0 0 15px var(--cyber-neon-blue), 0 0 30px var(--cyber-neon-pink), 0 0 45px var(--cyber-neon-green);
+
+  /* Transitions for smooth interactions */
+  --transition-fast: all 0.15s ease-in-out;
+  --transition-medium: all 0.3s ease-in-out;
+  --transition-slow: all 0.5s ease-in-out;
+}
+
+/* Global resets and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Share Tech Mono', monospace; /* Monospace for body text */
+  line-height: 1.6;
+  color: var(--cyber-text-light); /* Light text on dark background */
+  background-color: var(--cyber-dark-bg); /* Deep dark background */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; /* Prevent horizontal scroll from any transforms */
+  scroll-behavior: smooth; /* Smooth scrolling for dynamic elements */
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.container {
+  flex-grow: 1;
+  max-width: 1600px; /* Wider for cyberpunk feel */
+  margin: 30px auto; /* Adjust margin */
+  padding: 0 30px; /* Consistent side padding */
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10; /* Ensure content is above background effects */
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Oxanium', sans-serif; /* Bold, techy font for headings */
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cyber-neon-blue); /* Neon blue headings */
+  margin-bottom: 1rem;
+  text-shadow: var(--glow-xs); /* Subtle glow on headings */
+}
+
+h1 { font-size: 3.8rem; text-align: center; }
+h2 { font-size: 2.8rem; }
+h3 { font-size: 1.8rem; }
+
+/* General Link Styling */
+a {
+  color: var(--cyber-neon-pink); /* Neon pink links */
+  text-decoration: none;
+  transition: var(--transition-fast);
+  text-shadow: 0 0 5px rgba(255, 0, 255, 0.5); /* Pink glow */
+}
+
+a:hover {
+  color: var(--cyber-neon-blue); /* Blue on hover */
+  text-decoration: underline;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.7); /* Blue glow */
+}
+
+/* General Button Styling */
+button {
+  background-color: var(--cyber-border); /* Dark base for buttons */
+  color: var(--cyber-neon-blue); /* Neon blue text */
+  border: 1px solid var(--cyber-neon-blue); /* Neon border */
+  padding: 12px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: var(--transition-fast);
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.3); /* Subtle button glow */
+}
+
+button:hover {
+  background-color: var(--cyber-neon-blue); /* Fill with neon on hover */
+  color: var(--cyber-dark-bg); /* Dark text on neon fill */
+  border-color: var(--cyber-neon-blue);
+  box-shadow: var(--glow-sm); /* Stronger glow on hover */
+  transform: translateY(-2px); /* Slight lift */
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* General Form Input Styling */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="datetime-local"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  border: 1px solid var(--cyber-border); /* Dark border */
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: var(--cyber-light-bg); /* Slightly lighter dark background */
+  color: var(--cyber-text-light); /* Light text */
+  font-family: 'Share Tech Mono', monospace; /* Consistent font */
+  font-size: 1rem;
+  transition: var(--transition-fast);
+  box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.1); /* Subtle inner glow */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="datetime-local"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--cyber-neon-blue); /* Neon blue border on focus */
+  box-shadow: var(--glow-sm); /* Stronger glow on focus */
+}
+
+/* Placeholder text color */
+::placeholder {
+  color: var(--cyber-text-dark);
+  opacity: 1;
+}
+
+/* Scrollbar (subtle cyberpunk style) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyber-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-neon-blue);
+}

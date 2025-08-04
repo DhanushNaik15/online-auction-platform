@@ -1,0 +1,106 @@
+/* frontend/src/components/Navbar.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2.5rem; /* More generous padding */
+  background-color: var(--color-background-light); /* Crisp white background */
+  color: var(--color-primary-dark); /* Dark text */
+  box-shadow: 0 1px 5px var(--shadow-subtle); /* Very subtle shadow */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--color-border-light); /* Light, thin border */
+  transition: var(--transition-ease); /* Apply global transition */
+}
+
+.navbar-logo {
+  color: var(--color-primary-dark); /* Dark logo text */
+  text-decoration: none;
+  font-family: 'Playfair Display', serif; /* Elegant heading font */
+  font-size: 2rem; /* Larger, more prominent logo */
+  font-weight: 700;
+  letter-spacing: 0.5px; /* Subtle letter spacing for elegance */
+  transition: var(--transition-ease);
+}
+
+.navbar-logo:hover {
+  opacity: 0.8; /* Subtle fade on hover */
+}
+
+.navbar-links {
+  display: flex;
+  gap: 2.2rem; /* Wider spacing between links */
+  align-items: center;
+}
+
+.navbar-link {
+  color: var(--color-primary-dark); /* Dark text for links */
+  text-decoration: none;
+  font-size: 1.05rem; /* Slightly larger */
+  font-weight: 500; /* Medium weight */
+  padding: 0.5rem 0.2rem; /* Minimal padding around text */
+  position: relative; /* For underline effect */
+  transition: var(--transition-ease);
+}
+
+.navbar-link::after { /* Subtle bottom underline on hover */
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 1px;
+  display: block;
+  margin-top: 5px;
+  right: 0;
+  background: var(--color-primary-dark);
+  transition: width 0.2s ease;
+  -webkit-transition: width 0.2s ease;
+}
+
+.navbar-link:hover::after {
+  width: 100%;
+  left: 0;
+  background: var(--color-primary-dark);
+}
+
+.navbar-button {
+  background-color: var(--color-primary-dark); /* Dark button background */
+  color: var(--color-text-light); /* White text */
+  border: 1px solid var(--color-primary-dark);
+  padding: 10px 20px; /* Adjusted padding */
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem; /* Slightly smaller button text */
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: var(--transition-ease);
+  box-shadow: none; /* No shadow for clean look */
+}
+
+.navbar-button:hover {
+  background-color: var(--color-secondary-dark); /* Darker on hover */
+  border-color: var(--color-secondary-dark);
+  transform: translateY(-1px); /* Subtle lift */
+}
+
+.navbar-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar-links {
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}

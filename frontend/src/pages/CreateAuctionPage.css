@@ -1,0 +1,112 @@
+/* frontend/src/pages/CreateAuctionPage.css */
+
+.create-auction-container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 40px;
+  background-color: var(--color-background-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-medium);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-light);
+  transition: var(--transition-ease);
+  transform: none;
+}
+
+.create-auction-container:hover {
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-3px);
+}
+
+.create-auction-container h2 {
+  text-align: center;
+  color: var(--color-primary-dark);
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+.auction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: var(--color-primary-dark);
+  font-weight: 500;
+}
+
+/* Inputs, textareas, selects are styled globally in index.css */
+
+.file-input { /* Specific style for file input */
+  padding-top: 12px; /* Ensure padding aligns nicely */
+  padding-bottom: 12px;
+  cursor: pointer;
+}
+/* Style for selected files info */
+.selected-files-info {
+  font-size: 0.85rem;
+  color: var(--color-secondary-dark);
+  margin-top: 5px;
+  padding: 5px 10px;
+  background-color: var(--color-background-off-white);
+  border-radius: 4px;
+  border: 1px dashed var(--color-border-light);
+}
+
+.error-message {
+  color: #D32F2F;
+  background-color: #FFEBEE;
+  border: 1px solid #D32F2F;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.success-message {
+  color: var(--color-accent);
+  background-color: #E8F5E9;
+  border: 1px solid var(--color-accent);
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.form-button {
+  margin-top: 25px;
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-light);
+}
+
+.form-button:hover {
+  background-color: var(--color-secondary-dark);
+  border-color: var(--color-secondary-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .create-auction-container {
+    margin: 20px 15px;
+    padding: 25px;
+  }
+  .create-auction-container h2 {
+    font-size: 1.8rem;
+  }
+}

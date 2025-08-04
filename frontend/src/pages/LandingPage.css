@@ -1,0 +1,189 @@
+/* frontend/src/pages/LandingPage.css */
+
+.landing-page-container {
+  position: fixed; /* Fixed to cover the entire viewport */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Hide any overflow from video */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1; /* Keep it below any global elements like Navbar later if needed */
+  background-color: var(--cyber-dark-bg); /* Fallback background */
+  
+  /* --- NEW: Add perspective for 3D effect --- */
+  perspective: 1200px; /* Stronger perspective for more pronounced 3D */
+  transform-style: preserve-3d; /* Preserve 3D space for children */
+}
+
+.video-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  /* --- NEW: Initial 3D tilt and position --- */
+  transform: translate(-50%, -50%) translateZ(-100px) rotateX(5deg) rotateY(-5deg); /* Initial 3D tilt */
+  transform-origin: center center; /* Important for rotation */
+  object-fit: cover;
+  z-index: -1; /* Place behind overlay content */
+  filter: brightness(0.4) grayscale(0.5);
+  transition: transform 0.8s ease-out, filter 0.8s ease-out; /* Smooth transition for 3D changes */
+}
+
+/* --- NEW: Add hover effect to the container to manipulate video 3D --- */
+.landing-page-container:hover .video-background {
+    transform: translate(-50%, -50%) translateZ(-50px) rotateX(0deg) rotateY(0deg); /* Straighten up and move slightly forward */
+    filter: brightness(0.5) grayscale(0.2); /* Slightly brighter and less grayscale on hover */
+}
+/* --- END NEW --- */
+
+
+.overlay-content {
+  position: relative;
+  z-index: 10; /* Ensure content is above the video */
+  text-align: center;
+  color: var(--cyber-text-light);
+  padding: 20px;
+  max-width: 900px; /* Limit content width */
+  /* --- NEW: Bring text slightly forward in 3D space --- */
+  transform: translateZ(50px);
+  transition: transform 0.8s ease-out;
+}
+
+/* Optional: Slight parallax effect on overlay content on container hover */
+.landing-page-container:hover .overlay-content {
+    transform: translateZ(80px) translateY(-10px); /* Moves content slightly forward and up on hover */
+}
+
+
+.landing-title {
+  font-family: 'Oxanium', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  text-shadow:
+    0 0 10px var(--cyber-neon-blue),
+    0 0 20px var(--cyber-neon-pink),
+    0 0 30px var(--cyber-neon-green),
+    0 0 40px var(--cyber-neon-blue);
+  transition: text-shadow 0.5s ease-in-out; /* Smooth glow transition */
+}
+
+/* --- NEW: Enhanced title glow on hover --- */
+.landing-page-container:hover .landing-title {
+    text-shadow:
+        0 0 15px var(--cyber-neon-pink),
+        0 0 30px var(--cyber-neon-blue),
+        0 0 45px var(--cyber-neon-green);
+}
+/* --- END NEW --- */
+
+
+.glow-text-primary {
+  color: var(--cyber-neon-blue);
+}
+
+.glow-text-secondary {
+  color: var(--cyber-neon-pink);
+}
+
+.landing-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--cyber-text-dark);
+  margin-bottom: 40px;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+.landing-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.landing-button {
+  background-color: var(--cyber-border);
+  color: var(--cyber-neon-blue);
+  border: 2px solid var(--cyber-neon-blue);
+  padding: 15px 40px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: var(--transition-medium);
+  box-shadow: var(--glow-sm);
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+  text-decoration: none;
+}
+
+.landing-button:hover {
+  background-color: var(--cyber-neon-blue);
+  color: var(--cyber-dark-bg);
+  box-shadow: var(--glow-md);
+  transform: translateY(-5px) scale(1.05);
+}
+
+.explore-button {
+  border-color: var(--cyber-neon-blue);
+  color: var(--cyber-neon-blue);
+}
+.explore-button:hover {
+  background-color: var(--cyber-neon-blue);
+}
+
+.register-button {
+  border-color: var(--cyber-neon-pink);
+  color: var(--cyber-neon-pink);
+  box-shadow: 0 0 5px rgba(255, 0, 255, 0.3);
+  text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+}
+.register-button:hover {
+  background-color: var(--cyber-neon-pink);
+  color: var(--cyber-dark-bg);
+  box-shadow: 0 0 10px var(--cyber-neon-pink), 0 0 20px var(--cyber-neon-pink);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .landing-title {
+    font-size: 4rem;
+    letter-spacing: 3px;
+  }
+  .landing-subtitle {
+    font-size: 1.3rem;
+  }
+  .landing-button {
+    font-size: 1rem;
+    padding: 12px 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .landing-title {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+  }
+  .landing-subtitle {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+  .landing-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .landing-button {
+    width: 80%;
+    max-width: 300px;
+  }
+}

@@ -1,0 +1,43 @@
+/* frontend/src/components/NotificationBar.css */
+
+.notification-bar {
+  position: fixed;
+  top: 70px; /* Below Navbar */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); /* Slightly stronger shadow for dark theme */
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  opacity: 1;
+  
+  /* --- NEW: Cyberpunk Colors --- */
+  color: var(--cyber-text-light); /* Default light text */
+  background-color: var(--cyber-light-bg); /* Slightly lighter dark background */
+  border: 1px solid var(--cyber-border); /* Subtle dark border */
+}
+
+.notification-bar.success {
+  background-color: var(--cyber-neon-green); /* Bright green background for success */
+  border-color: #00BF6F; /* Slightly darker green border */
+  color: var(--cyber-dark-bg); /* Dark text on bright background */
+  text-shadow: none; /* No text shadow for clarity */
+}
+
+.notification-bar.error {
+  background-color: var(--cyber-neon-pink); /* Bright pink background for error */
+  border-color: #CC00CC; /* Slightly darker pink border */
+  color: var(--cyber-dark-bg); /* Dark text on bright background */
+  text-shadow: none;
+}
+
+.notification-bar.info {
+  background-color: var(--cyber-neon-blue); /* Bright blue background for info */
+  border-color: #00BFFF; /* Slightly darker blue border */
+  color: var(--cyber-dark-bg); /* Dark text on bright background */
+  text-shadow: none;
+}

@@ -1,0 +1,87 @@
+/* frontend/src/pages/AuthPages.css */
+
+.auth-container {
+  max-width: 450px; /* Slightly wider than default for more space */
+  margin: 60px auto; /* More margin */
+  padding: 40px;
+  background-color: var(--color-background-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-medium);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-light);
+  transition: var(--transition-ease);
+  transform: none;
+}
+
+.auth-container:hover {
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-3px);
+}
+
+.auth-container h2 {
+  text-align: center;
+  color: var(--color-primary-dark);
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Form groups and inputs inherit from global index.css */
+/* Error messages also inherit from global definitions */
+
+.form-button {
+  /* Inherits from global button style in index.css */
+  margin-top: 25px;
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-light);
+}
+
+.form-button:hover {
+  background-color: var(--color-secondary-dark);
+  border-color: var(--color-secondary-dark);
+}
+
+.form-button-register { /* Specific style for Register button if different */
+    background-color: var(--color-primary-dark); /* Keep same dark theme */
+    border-color: var(--color-primary-dark);
+}
+.form-button-register:hover {
+    background-color: var(--color-secondary-dark);
+    border-color: var(--color-secondary-dark);
+}
+
+.auth-switch-link {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: var(--color-secondary-dark);
+}
+
+.auth-switch-link a {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  transition: var(--transition-ease);
+}
+.auth-switch-link a:hover {
+    color: var(--color-secondary-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .auth-container {
+    margin: 20px 15px;
+    padding: 25px;
+  }
+  .auth-container h2 {
+    font-size: 1.8rem;
+  }
+}

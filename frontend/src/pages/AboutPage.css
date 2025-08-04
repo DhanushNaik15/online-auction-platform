@@ -1,0 +1,86 @@
+/* frontend/src/pages/AboutPage.css */
+
+.about-container {
+  max-width: 900px; /* Optimal width for readability */
+  margin: 60px auto; /* Spacious margin */
+  padding: 50px; /* Generous padding */
+  background-color: var(--color-background-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-medium);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-light);
+}
+
+.about-heading {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--color-primary-dark);
+  letter-spacing: 0.5px;
+}
+
+.about-content p {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.8; /* More comfortable line height */
+  color: var(--color-secondary-dark); /* Slightly lighter text for body */
+  margin-bottom: 20px;
+  text-align: justify; /* Justify text for a refined look */
+}
+
+.about-content p:last-of-type {
+  margin-bottom: 30px;
+}
+
+.about-contact-info {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--color-border-light);
+  text-align: center;
+}
+
+.about-contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 20px;
+}
+
+.about-contact-info p {
+  font-size: 1rem;
+  color: var(--color-secondary-dark);
+  margin-bottom: 10px;
+  text-align: center; /* Center contact info text */
+}
+
+.about-contact-info a {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.about-contact-info a:hover {
+  color: var(--color-secondary-dark);
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .about-container {
+    padding: 30px;
+    margin: 30px 15px;
+  }
+  .about-heading {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+  }
+  .about-content p {
+    font-size: 1rem;
+  }
+  .about-contact-info h3 {
+    font-size: 1.5rem;
+  }
+}
